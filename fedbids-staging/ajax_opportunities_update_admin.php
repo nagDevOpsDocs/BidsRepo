@@ -215,7 +215,7 @@ while($row = mysqli_fetch_array($result1, MYSQLI_NUM))
 		$naics_code_dropdown .= "<option value='" . $row[0] . "'>" . $row[0] . "</option>";
 	}
 
-$query = "SELECT opportunity_id, bidopp, response, requestor, title, due, released, pop, synopsis, proposal, pricing, recruiting, gaps, decision, contract_pop, contract_period, contractveh_table, status, agency, facility, clearance_level, proposal_due, qa_due, reason, manager, qa_timezone, proposal_timezone, gaps_datateam, notes_datateam, pricing_eval, contract_pop2, award_date, rfp_date, est_pop_start_date, subagency, certifications, solicitation_docs, domains, naics_code, previous_releases, is_addendum, dont_show_agenda, size_standard, addendum_date, is_submitted, no_of_awards, addendum_count FROM excel_test WHERE opportunity_id = $which_update_id";
+$query = "SELECT opportunity_id, bidopp, response, requestor, title, due, released, pop, synopsis, proposal, pricing, recruiting, gaps, decision, contract_pop, contract_period, contractveh_table, status, agency, facility, clearance_level, proposal_due, qa_due, reason, manager, qa_timezone, proposal_timezone, gaps_datateam, notes_datateam, pricing_eval, contract_pop2, award_date, rfp_date, est_pop_start_date, subagency, certifications, solicitation_docs, domains, naics_code, previous_releases, is_addendum, dont_show_agenda, size_standard, addendum_date, is_submitted, no_of_awards, addendum_count, is_archived FROM excel_test WHERE opportunity_id = $which_update_id";
 //print $query;
 $result = mysqli_query($mysqli_link, $query);
 while($row = mysqli_fetch_array($result, MYSQLI_NUM))
@@ -549,6 +549,7 @@ if($row[43] != ''){
 $submittedValue = $row[44];
 $no_of_awards   = $row[45];
 $addendumCount  = $row[46];
+$archivedValue  = $row[47];
 
 if($row[42] != '') { $size_standard = $row[42]; } else { $size_standard = ''; }
 
@@ -1207,6 +1208,7 @@ $periodd
 		$form_update_content .= "<input type='hidden' name='submittedValue' value='$submittedValue'>";
 		$form_update_content .= "<input type='hidden' name='addendumDate' value='$addendum_date'>";
 		$form_update_content .= "<input type='hidden' name='addendumCount' value='$addendumCount'>";
+		$form_update_content .= "<input type='hidden' name='archivedValue' value='$archivedValue'>";
 
 	}
 	

@@ -230,7 +230,7 @@ if($_POST['bid_category'] == 'Artificial Intelligence') {
 		$mail->Host = 'smtp.office365.com';  
 		$mail->SMTPAuth = true;                               
 		$mail->Username = 'notification@ardentinc.com';                 
-		$mail->Password = 'H@llo2023%$#@!';                           
+		$mail->Password = 'L#548567628487uy';                           
 		$mail->SMTPSecure = 'tls';                             
 		$mail->Port = 587; 
 		$mail->setFrom('notification@ardentinc.com', 'AI Bid Notification');

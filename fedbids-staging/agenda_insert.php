@@ -1,6 +1,6 @@
 <?php
 $manager_list = "";
-$manager_query = "SELECT manager_id,manager_name,manager_email FROM managers WHERE access_type='F' AND manager_show=1 ORDER BY manager_name";
+$manager_query = "SELECT partner_id,company_name,contact_person_email FROM partners_list ORDER BY company_name";
 $manager_result = mysqli_query($mysqli_link, $manager_query);
 
 while($row = mysqli_fetch_array($manager_result, MYSQLI_NUM))
@@ -798,7 +798,7 @@ box-shadow: 0px 3px 6px 0px rgba(0,0,0,0.35); '>
 
 
 
-$incumbents_filter_data = '';
+$incumbents_filter_data = ''; $opportunity_id = '';
 if($_GET['dualsearch'] == 'IS') {
 	$searchstring = $_GET['search'];
 //	$query1 = "SELECT incumbent_id,opportunity_id,incumbent_name,website FROM incumbents_test WHERE incumbent_name LIKE '%$searchstring%' OR website LIKE '%$searchstring%'";
@@ -856,18 +856,18 @@ $archive_hide'>
 <div id='" . $opportunity_id . "' style='display:none;'></div>";
   $sno_inc ++;
 }
-		}	
+		}  $opportunity_id = $opportunity_id;	
 ?>
 
 
 <div id='formOverlay'>
 	<div id='changePasswordForm'>
 		<span id='closeForm'>&times;</span>
-		<h3>Managers</h3>
+		<h3>Partners</h3>
 		<form name='managers_form' method='POST' action='forward_managers.php'>
 			<?=$manager_list?>
-			<input type='hidden' name='opportunityId' id='frd_oppid' value=''>
-			<button type='submit' class='submit-btn' id='manager_submit'>Submit</button>
+			<input type='hidden' name='opportunityId' id='frd_oppid'>
+			<input type='submit' class='submit-btn' id='manager_submit' value='Submit' style='background-color:#354b9b; color:#ffffff;font-size: large;font-weight: bold;'>
 		</form>
 	</div>
 </div>

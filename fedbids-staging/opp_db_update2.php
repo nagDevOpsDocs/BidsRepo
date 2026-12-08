@@ -144,7 +144,7 @@ if (isset($_POST['edit_naics_code'])) { $naics_code = $_POST['edit_naics_code'];
 if (isset($_POST['prev_release_docs'])) { $previous_releases = $_POST['prev_release_docs']; } else { $previous_releases=""; }
 // Code to add previous Docs Ends Here.
 //Code to add Addendum Starts Here.
-if (isset($_POST['addendum'])) { $addendum = $_POST['addendum']; } else { $addendum= 0; $addendumCount = 0; }
+if (isset($_POST['addendum'])) { $addendum = $_POST['addendum']; } else { $addendum=0; $addendumCount = 0;}
 if ((isset($_POST['addendum_date'])) && ($_POST['addendum'] == 1)) { $addendum_date = $_POST['addendum_date']; } else { $addendum_date=''; }
 
 if(isset($_POST['addendum_date'])) {
@@ -181,6 +181,7 @@ if($opp_response == 'Forecast'){
 }
 
 if(isset($_POST['submittedValue'])) {$submission = $_POST['submittedValue'];} else{ $submission = ''; }
+if(isset($_POST['archivedValue'])) {$archived = $_POST['archivedValue'];} else{ $archived = ''; }
 if(isset($_POST['edit_expected_awards'])) {$no_of_awards = $_POST['edit_expected_awards'];} else{ $no_of_awards = ''; }
 
 $qry1 = mysqli_query($mysqli_link,"UPDATE excel_test SET vehicle_one='$vehone', vehicle_two='$vehtwo', contract_vehicle='$contveh', contract_vehicle_two='$contveh2', response='$opp_response', requestor='$opp_requestor', agency='$agency', subagency='$subagency', title='$opp_title', due='$opp_due', contract_pop='$contract_pop', contract_pop2='', contract_period='$contract_period', pricing='$opp_pricing', recruiting='$opp_recruiting', gaps='$opp_gaps', contractveh_table='$contractveh', facility='$facility', clearance_level='$clearance_level', reason='$reason', manager='$manager', qa_timezone='$qa_timezone', proposal_timezone='$proposal_timezone', pricing_eval='$pricing_eval', certifications='$certifications', solicitation_docs='$solicitation_docs', domains='$domain_values', naics_code='$naics_code', previous_releases='$previous_releases', is_addendum='$addendum', set_aside='$set_aside', dont_show_agenda=$agenda_show_status, size_standard='$size_standard', bid_category='$bid_category', no_of_awards='$no_of_awards', addendum_count=$addendumCount{$addendum_seen_cond}{$addendum_date_updated} WHERE opportunity_id = $opp_opportunity_id") or die(mysqli_error($mysqli_link));
@@ -220,30 +221,30 @@ mysqli_query($mysqli_link,"INSERT INTO last_updatedby (opportunity_id,status,upd
 } 
 
 if($opp_status == 'Agenda Item') {
-mysqli_query($mysqli_link,"UPDATE excel_test SET decision='',decision_value='0',is_archived='NULL',`status`='Agenda Item', status_value='1' WHERE opportunity_id = $opp_opportunity_id");
+mysqli_query($mysqli_link,"UPDATE excel_test SET decision='',decision_value='0',is_archived='$archived',`status`='Agenda Item', status_value='1' WHERE opportunity_id = $opp_opportunity_id");
 }
 else if($opp_status == 'Under Review')
 {
-mysqli_query($mysqli_link,"UPDATE excel_test SET decision='Review',decision_value='6',is_archived='NULL',`status`='Under Review', status_value='7' WHERE opportunity_id = $opp_opportunity_id");
+mysqli_query($mysqli_link,"UPDATE excel_test SET decision='Review',decision_value='6',is_archived='$archived',`status`='Under Review', status_value='7' WHERE opportunity_id = $opp_opportunity_id");
 }
 else if($opp_status == 'Current Proposal Workload')
 {
-mysqli_query($mysqli_link,"UPDATE excel_test SET decision='Bid',decision_value='3',is_archived='NULL',`status`='Current Proposal Workload', status_value='3' WHERE opportunity_id = $opp_opportunity_id");
+mysqli_query($mysqli_link,"UPDATE excel_test SET decision='Bid',decision_value='3',is_archived='$archived',`status`='Current Proposal Workload', status_value='3' WHERE opportunity_id = $opp_opportunity_id");
 }
 else if($opp_status == 'RFP Tracking')
 {
-mysqli_query($mysqli_link,"UPDATE excel_test SET decision='Bid',decision_value='3',is_archived='NULL',`status`='RFP Tracking', status_value='4' WHERE opportunity_id = $opp_opportunity_id");
+mysqli_query($mysqli_link,"UPDATE excel_test SET decision='Bid',decision_value='3',is_archived='$archived',`status`='RFP Tracking', status_value='4' WHERE opportunity_id = $opp_opportunity_id");
 }
 else if($opp_status == 'Award Monitoring')
 {
-mysqli_query($mysqli_link,"UPDATE excel_test SET decision='Bid',decision_value='3',is_archived='NULL',`status`='Award Monitoring', status_value='5' WHERE opportunity_id = $opp_opportunity_id");
+mysqli_query($mysqli_link,"UPDATE excel_test SET decision='Bid',decision_value='3',is_archived='$archived',`status`='Award Monitoring', status_value='5' WHERE opportunity_id = $opp_opportunity_id");
 }
 else if($opp_status == 'Archived')
 {
 	 if($submission == true){
-		mysqli_query($mysqli_link,"UPDATE excel_test SET decision='Bid',decision_value='4',is_archived='NULL',`status`='Archived', status_value='6' WHERE opportunity_id = $opp_opportunity_id");
+		mysqli_query($mysqli_link,"UPDATE excel_test SET decision='Bid',decision_value='4',is_archived='$archived',`status`='Archived', status_value='6' WHERE opportunity_id = $opp_opportunity_id");
 	 }else{
-		mysqli_query($mysqli_link,"UPDATE excel_test SET decision='No Bid',decision_value='4',is_archived='NULL',`status`='Archived', status_value='6' WHERE opportunity_id = $opp_opportunity_id");
+		mysqli_query($mysqli_link,"UPDATE excel_test SET decision='No Bid',decision_value='4',is_archived='$archived',`status`='Archived', status_value='6' WHERE opportunity_id = $opp_opportunity_id");
 	}
 }
 

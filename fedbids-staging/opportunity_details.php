@@ -418,7 +418,7 @@ while($row11 = mysqli_fetch_array($result11, MYSQLI_NUM))
 
 $result = mysqli_query($mysqli_link, $query);
 while($row = mysqli_fetch_array($result, MYSQLI_NUM))
-    {
+    { //print_r($row);
 	$opp_opportunity_id = $row[0];
 	$opp_bidopp = $row[1];
 	$opp_response = "<option hidden selected value='" . $row[2] . "'>" . $row[2] . "</option>";
@@ -971,7 +971,7 @@ $incumbent_container .= "
 	}
  // Added for Business Entity Field Ends Here.  	
 	if ($is_submitted=='true') { $is_submitteda = "checked"; } else { $is_submitteda = ""; }
-	if ($is_archived =='true') { $is_archiveda  = "checked";  } else { $is_archiveda = ""; }
+	if ($is_archived =='true' or $is_archived == 1) { $is_archiveda  = "checked";  } else { $is_archiveda = ""; }
 	
 	//is favourate code
 	$is_favourate = mysqli_fetch_array(mysqli_query($mysqli_link,"SELECT myfav_bids FROM users WHERE user_id = '$_SESSION[user_id]' AND myfav_bids LIKE '%$opp_opportunity_id%'"));

@@ -219,7 +219,7 @@ while($row = mysqli_fetch_array($documents_result, MYSQLI_NUM))
 
 //MANAGERS PULL
 $manager_list = "";
-$manager_query = "SELECT manager_name FROM managers WHERE access_type='S' OR access_type='B' AND manager_show=1 ORDER BY manager_name";
+$manager_query = "SELECT manager_name FROM managers WHERE (access_type='S' OR access_type='B') AND manager_show=1 ORDER BY manager_name";
 $manager_result = mysqli_query($mysqli_link, $manager_query);
 while($row = mysqli_fetch_array($manager_result, MYSQLI_NUM))
     {
@@ -393,7 +393,7 @@ $is_oasis_sb ="";
 if (($cv1>0) && ($cv2==0)) { $is_oasis_sb = ""; $is_oasis_sb = " AND contract_vehicle = 'OASIS SB' "; } else { /*$is_oasis_sb ="";*/ }
 if (($cv1==0) && ($cv2>0)) { $is_oasis_sb = ""; $is_oasis_sb = " AND contract_vehicle = 'OASIS 8(a)' "; } else { /*$is_oasis_a ="";*/ }
   
-$query = "SELECT opportunity_id, bidopp, response, requestor, title, due, released, pop, synopsis, proposal, pricing, recruiting, gaps, decision, contract_pop, contract_period, vehicle_one, vehicle_two, contract_vehicle, status, agency, facility, clearance_level, proposal_due, qa_due, reason, manager, qa_timezone, proposal_timezone, contract_vehicle_two, contract_pop2, status_value, transition_notes, submission_notes, is_submitted, is_archived, is_awarded, award_date, rfp_date, est_pop_start_date, notes_datateam, gaps_datateam, pricing_eval, subagency, contractveh_table, certifications, naics_code, web_url, intent_to_bid, intent_bid_date, pp_conference, pp_mandatory, pp_conference_date, pp_conference_timezone, submission_mode, bid_category FROM state_excel_test   
+$query = "SELECT opportunity_id, bidopp, response, requestor, title, due, released, pop, synopsis, proposal, pricing, recruiting, gaps, decision, contract_pop, contract_period, vehicle_one, vehicle_two, contract_vehicle, status, agency, facility, clearance_level, proposal_due, qa_due, reason, manager, qa_timezone, proposal_timezone, contract_vehicle_two, contract_pop2, status_value, transition_notes, submission_notes, is_submitted, is_archived, is_awarded, award_date, rfp_date, est_pop_start_date, notes_datateam, gaps_datateam, pricing_eval, subagency, contractveh_table, certifications, naics_code, web_url, intent_to_bid, intent_bid_date, pp_conference, pp_mandatory, pp_conference_date, pp_conference_timezone, submission_mode, bid_category, is_vas_bid FROM state_excel_test   
 WHERE opportunity_id = $bp_id"; //LIMIT 50
 
 
@@ -639,7 +639,7 @@ while($row = mysqli_fetch_array($result, MYSQLI_NUM))
 	$qa_due_time = "";
 
 	if (strlen($qa_due>1)) {
-	$qa_due_date = date("m/d/Y H:i a", strtotime($qa_due));
+	$qa_due_date = date("m/d/Y H:i", strtotime($qa_due));
 	}
 	else
 	{ $qa_due_date = ""; }
@@ -698,7 +698,7 @@ while($row = mysqli_fetch_array($result, MYSQLI_NUM))
 	}
 
 	if(strlen($proposal_due>1)) {
-	$proposal_due_date = date("m/d/Y H:i a", strtotime($proposal_due));
+	$proposal_due_date = date("m/d/Y H:i", strtotime($proposal_due));
 	}
 	else
 	{ $proposal_due_date = ""; }
@@ -743,6 +743,8 @@ while($row = mysqli_fetch_array($result, MYSQLI_NUM))
 		$checked_81 = ($bid_category == 'Scanning/Digitization') ? 'selected' : '';
 		$checked_811 = ($bid_category == 'Artificial Intelligence') ? 'selected' : '';
 		$checked_91 = ($bid_category == 'Others') ? 'selected' : '';
+	
+	$vas_bid_value = $row[56];
 
 	foreach ($submission_mode as $x) {
 		$mode .= $x." / ";
@@ -760,6 +762,8 @@ while($row = mysqli_fetch_array($result, MYSQLI_NUM))
 	if ($is_submitted=='true') { $is_submitteda = "checked";  } else { $is_submitteda = ""; }
 	if ($is_archived =='true') { $is_archiveda  = "checked";  } else { $is_archiveda = ""; }
 	
+	if($vas_bid_value == '1') {$vas_bid_checked = "checked"; } else {$vas_bid_checked = "";}
+
 	//is favourate code
 	$is_favourate = mysqli_fetch_array(mysqli_query($mysqli_link22,"SELECT myfav_bids FROM users WHERE user_id = '$_SESSION[user_id]' AND myfav_bids LIKE '%$opp_opportunity_id%'"));
 
@@ -780,6 +784,15 @@ while($row = mysqli_fetch_array($result, MYSQLI_NUM))
 		}
 	// code ends here
 
+//Vas is favourate code
+	if($vas_bid_value) { 
+		$show_vas_bid_checkbox = "<input type='checkbox' name='opp_vas_bid_$opp_opportunity_id' id='opp_vas_bid_$opp_opportunity_id' onclick='vas_blurfavsubmitted(false, $opp_opportunity_id)' $vas_bid_checked>";  
+		$vas_fav_css_style = 'display:block';
+	} else { 
+		$show_vas_bid_checkbox = "<input type='checkbox' name='opp_vas_bid_$opp_opportunity_id' id='opp_vas_bid_$opp_opportunity_id' onclick='vas_blurfavsubmitted(true, $opp_opportunity_id)'>"; 
+		$vas_fav_css_style = 'display:none';
+	}
+// Vas code ends here
 	$opp_synopsis_cropped = $opp_synopsis; 
 	
 	//$vehicle_part = "OASIS";
@@ -826,8 +839,11 @@ while($row = mysqli_fetch_array($result, MYSQLI_NUM))
 	} else { 
 	$outcome=""; 
 	}
-	
-	
+// Vas Bids Code Starts Here.
+	$query_result = mysqli_query($mysqli_link,"SELECT user_id,comments,updated_date FROM vas_bids_comments WHERE opp_id = $opp_opportunity_id");
+
+	$vas_date_query_result = mysqli_fetch_array(mysqli_query($mysqli_link,"SELECT vas_mail_date FROM vas_bids_comments WHERE tbl_id IN (SELECT MAX(tbl_id) FROM vas_bids_comments WHERE opp_id = $opp_opportunity_id);"));
+// Vas Bids Code Ends Here.		
 	$table_content .= "
 	<DIV style='background-color:#fff; border-left: 1px solid #676977; border-right: 1px solid #676977; border-bottom: 1px solid #676977; margin-bottom:12px;'>
 		
@@ -867,12 +883,12 @@ while($row = mysqli_fetch_array($result, MYSQLI_NUM))
 		
 		<div class='fieldcss_left' style='display:inline-block;width:150px;vertical-align:top;'>Proposal Due Date</div>
 		<div class='valuecss' style='display:inline-block;width:calc(100% - 160px);vertical-align:top; padding-top:5px; padding-bottom:5px;'>
-		$proposal_due_date
+		$proposal_due_date&nbsp;
 			$proposal_timezone
 		</div><BR>
 		<div class='fieldcss_left' style='display:inline-block;width:150px;vertical-align:top;'>Q&A Due Date</div>
 		<div class='valuecss' style='display:inline-block;width:calc(100% - 160px);vertical-align:top; padding-top:5px; padding-bottom:5px;'>
-		$qa_due_date
+		$qa_due_date&nbsp;
 			$qa_timezone
 		</div><BR>
 		
@@ -1103,6 +1119,44 @@ while($row = mysqli_fetch_array($result, MYSQLI_NUM))
 		</div>
 		<!--MAKE BID AS FAV END-->
 		
+		<!--VAS BID BEGIN-->	
+		<div style='display:flex'>
+		<div class='fieldcss' style='width:150px;'>Vas Bid</div>
+		<div id='vas_fav_$opp_opportunity_id' style='padding-left:10px'>
+		$show_vas_bid_checkbox</div><input type='date' name='vas_mail_date_$opp_opportunity_id' id='vas_mail_date_$opp_opportunity_id' value='$vas_date_query_result[0]' style=' $vas_fav_css_style'><div style='margin-left:280px;'></div></div>
+		<div id='vas_favcommnt_$opp_opportunity_id' class='valuecss' style='display:block;width:calc(100%);vertical-align:top; border-bottom: 1px solid #dddddf;'>
+		<div id='vas_favreason_$opp_opportunity_id' style='vertical-align:top; padding-bottom:8px; padding-left:2px; font-weight:bold; $vas_fav_css_style'>
+		<table> 
+		<tr>
+			<td style='border:0px; background:#fff;'>Comment</td>
+			<td></td>
+			<td style='border:0px; background:#fff;'>User</td>
+		</tr>";
+		if($query_result){
+			while($row2 = mysqli_fetch_array($query_result, MYSQLI_NUM)){
+			$query1_result = mysqli_query($mysqli_link,"SELECT firstname FROM users WHERE user_id = ".$row2[0]);
+			$comment = html_entity_decode($row2[1]);
+			$row11 = mysqli_fetch_array($query1_result, MYSQLI_NUM);
+				$table_content .="<tr>";
+				$table_content .="<td>".$comment."</td>";
+				$table_content .="<td>(".date('m/d/Y',strtotime($row2[2])).")</td>";
+				$table_content .="<td>".$row11[0]."</td>";
+				$table_content .="</tr>";
+			}
+		}
+		$table_content .="<tr>
+			<td style='border:0px; background:#fff;' colspan='3' valign='top'><div>Comment:&nbsp;&nbsp;</div><textarea name='txtarea_vas_fav_reason_$opp_opportunity_id' id='txtarea_vas_fav_reason_$opp_opportunity_id' class='vas_comment_textarea' rows='6' cols='60'></textarea></td>
+		</tr>
+		<tr>
+			<td style='border:0px; background:#fff;'>&nbsp;</td>
+			<td style='border:0px; background:#fff;'>
+			<input type='button' name='btn_fav_$opp_opportunity_id' id='btn_favsubmit_$opp_opportunity_id' value='Submit' onclick='vasfavsubmitted($opp_opportunity_id,this)' /></td>
+		</tr>
+		</table>
+		</div>
+		</div>
+		<!-- VAS BID END-->
+
 		<!--RECRUITING AREA BEGIN-->	
 		<div style='display:flex'>
 		<div class='fieldcss' style='width:150px;'>Recruiting</div>

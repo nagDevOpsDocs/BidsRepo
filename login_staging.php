@@ -1,9 +1,14 @@
 <?php
+if (isset($_GET['timeout']) && $_GET['timeout'] == 1) {
+    echo "<p style='color:red;'>Your session expired due to inactivity. Please log in again.</p>";
+}
+
 if(strpos($_SERVER['SERVER_NAME'],"ww.")){
 	$new_url = $_SERVER['SERVER_NAME'];
 	$new_url = str_replace("www.","",$new_url);
 	header("Location: https://ardentinc.com/login_staging.php");
 }
+
 header('X-Content-Type-Options: nosniff');
 session_start();
 include("connect_common_staging.php");
@@ -42,6 +47,7 @@ if(isset($_POST["submit"])){
 if($total==$test)
 {
 if(mysqli_num_rows($users) > 0) {
+	session_regenerate_id(true);  // added for session inactivity checking.
 	$userdet = mysqli_fetch_array($users);
         $_SESSION['user_id'] = $userdet['user_id'];
         $_SESSION['user_name'] = $userdet['firstname']." ".$userdet['lastname'];
@@ -50,6 +56,8 @@ if(mysqli_num_rows($users) > 0) {
         $_SESSION['access_level'] = $userdet['access_level'];
 		$_SESSION['isfirst_loggedin'] = $userdet['isfirst_loggedin'];
 		$_SESSION['password_updated_date'] = $userdet['password_updated_date'];
+
+		$_SESSION['last_activity'] = time(); // added for session inactivity checking.
 //echo "<pre>"; print_r($_SESSION); exit;
 
 		if($_SESSION['user_role'] == 'superadmin') {
@@ -73,7 +81,7 @@ if(mysqli_num_rows($users) > 0) {
 						$mail->SMTPAuth = true;                               
 						$mail->Username = 'noreply@ardentinc.com';                 
 						//$mail->Password = 'Otp#@!2026';                           
-						$mail->Password = 'H@llo2023%$#@!';                           
+						$mail->Password = 'L#548567628487uy';                           
 						$mail->SMTPSecure = 'tls';                             
 						$mail->Port = 587; 
 						$mail->setFrom('noreply@ardentinc.com', 'Ardent Technologies.');

@@ -1,10 +1,13 @@
 <?php
 session_start();
+//ini_set('display_errors', '1'); error_reporting(E_ALL);
 $this_page_name="AJAX OPPORTUNITY UPDATE";
 require_once("./includes/connect_portal123.php");
 //date_default_timezone_set('US/Eastern');
 
 $getemail = mysqli_fetch_array(mysqli_query($mysqli_link,"SELECT user_email FROM users WHERE user_id='".$_SESSION['user_id']."'"));
+
+$get_decision = mysqli_fetch_array(mysqli_query($mysqli_link,"SELECT response FROM excel_test WHERE opportunity_id=".$_POST['oppid']));
 
 $profile_email = $getemail[0];
 $secure_webpage=0;
@@ -55,20 +58,20 @@ $business_entity= $_POST['business_entity'];
 
 if($_POST['is_submitted']=='1')
 {
-$is_submitted = 'true';
+	$is_submitted = 'true';
 }
 else
 {
-$is_submitted = '';
+	$is_submitted = '';
 }
 
 if($_POST['is_archived']=='2')
 {
-$is_archived = 'true';
+	$is_archived = 'true';
 }
 else
 {
-$is_archived = '';
+	$is_archived = '';
 }
 
 $visitor_ip = $_SERVER['REMOTE_ADDR'];
@@ -98,8 +101,9 @@ $query_decision_value  = mysqli_query($mysqli_link,"SELECT decision_level_id FRO
 $row = mysqli_fetch_array($query_decision_value, MYSQLI_NUM);
 $new_decision_value = $row[0];
 
-$queryexcel = "UPDATE excel_test SET decision='$decision',decision_value='$new_decision_value',gaps='$gaps_bidteam',manager='$manager',
-support_managers='$support_managers',submission_notes='$submission_notes',is_submitted='$is_submitted', business_entity='$business_entity', is_awarded='$is_awarded',is_archived='$is_archived',reason='$reason_bid' WHERE opportunity_id=$ajax_opp_id";
+$queryexcel = "UPDATE excel_test SET 
+decision='$decision', decision_value='$new_decision_value', gaps='$gaps_bidteam', manager='$manager',
+support_managers='$support_managers', submission_notes='$submission_notes', is_submitted='$is_submitted', business_entity='$business_entity', is_awarded='$is_awarded', is_archived='$is_archived', reason='$reason_bid' WHERE opportunity_id=$ajax_opp_id";
 
 $result2 = mysqli_query($mysqli_link, $queryexcel);
 //STOP

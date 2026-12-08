@@ -1,6 +1,6 @@
 <?php
 session_start();
-//echo "<pre>";print_r($_POST);exit();
+//echo "<pre>";print_r($_POST);exit;
 //ini_set('display_errors', '1'); error_reporting(E_ALL);
 $this_page_name="AJAX OPPORTUNITY UPDATE";
 include("./includes/connect_portal123.php");
@@ -162,7 +162,7 @@ if (!isset($_POST['addendum'])) {
 }
 
 $addendum_seen_cond = "";
-if (isset($_POST['addendum']) && (($_POST['addendum_date']) != ($_POST['addendumDate']))){
+if (isset($_POST['addendum']) && (($_POST['addendum_date']) != ($_POST['addendumDate']))) {
 	$addendum_seen_cond = ", addendum_seen='$addendum_seen'";
 }
 //Code to add Addendum Ends Here.
@@ -236,7 +236,11 @@ mysqli_query($mysqli_link,"UPDATE excel_test SET decision='Bid',decision_value='
 }
 else if($opp_status == 'Archived')
 {
-mysqli_query($mysqli_link,"UPDATE excel_test SET decision='No Bid',decision_value='4',is_archived='NULL',`status`='Archived', status_value='6' WHERE opportunity_id = $opp_opportunity_id");
+	if($submission == true){
+		mysqli_query($mysqli_link,"UPDATE excel_test SET decision='Bid',decision_value='4',is_archived='NULL',`status`='Archived', status_value='6' WHERE opportunity_id = $opp_opportunity_id");
+	 }else{
+		mysqli_query($mysqli_link,"UPDATE excel_test SET decision='No Bid',decision_value='4',is_archived='NULL',`status`='Archived', status_value='6' WHERE opportunity_id = $opp_opportunity_id");
+	}
 }
 
 print("<script>window.top.location.href = \"$baseurl/addrole_update_opportunities.php?which_update_id=$opp_opportunity_id\";</script>");

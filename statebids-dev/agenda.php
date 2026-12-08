@@ -24,7 +24,7 @@ $this_page_name="Agenda"; ?>
 <?php /*include("includes/inline-styles.php"); */ ?>
 /*.bid_edit { display:none; }*/
 /*.bid_show { display:block; }
-.light_grey_fade2 {
+.light_grey_fade2 { 
     background: #ffffff;
     background: -moz-linear-gradient(top, #ffffff 0%, #f1f1f1 50%, #e1e1e1 51%, #f6f6f6 100%);
     background: -webkit-linear-gradient(top, #ffffff 0%,#f1f1f1 50%,#e1e1e1 51%,#f6f6f6 100%);
@@ -482,6 +482,7 @@ if($_GET['st_datesearch'] != ''){
 	}
 }
 // ************************** Printing Search Query Ends Here. ************************* //
+
 if($_GET['st_datesearch'] != '') {
 // Search by proposal due date.
 	if($_GET['st_datesearch'] == 'DD'){
@@ -605,7 +606,29 @@ if($_GET['favlist'] != '') {
 	}
 }
 
+/* ******************** Vas Bids List Code Starts Here.*********************************** */
+	/*if($_GET['vasshow'] != '') {
+		if($_GET['vasshow'] == 'yes') {
+				$vaslist .= " AND is_vas_bid = '1'";
+				$vastext .= "<div style='padding-left:400px; font-size:18px; color:#3c4db0'>Vas List</div>";
+			}else{
+				$vaslist .= " AND opportunity_id IN (0)";
+				$vastext .= "<div style='padding-left:400px; font-size:18px; color:#3c4db0'>Vas List is Empty.</div>";
+			}
+	} */
+
+	if($_GET['vas_bids'] == 1) {
+		$_GET['_mode'] = 'Opportunities';
+		$vaslist .= " AND is_vas_bid = '1'";
+	}
+	if($_GET['vas_bids'] == 0) {
+		$vaslist .= "";
+	}
+/* ******************** Vas Bids List Code Ends Here.*********************************** */
+
 if($_GET['favshow'] == "yes") { $checked = "checked='checked'"; }
+//if($_GET['vasshow'] == "yes") { $vaschecked = "checked='checked'"; }
+
 if($_POST['vehtype']!='') {
 	$vehtype .= " AND subagency = '".$_POST['vehtype']."'";
 }
@@ -715,6 +738,7 @@ if($_POST['cpwl_vehtype']=='Project') { $cpwl_project = "selected='selected'"; }
 
 if($_POST['assigned']=='Prasad Devarakonda') { $pdSelected = "selected='selected'"; }
 if($_POST['assigned']=='Rama Krishna') { $rkSelected = "selected='selected'"; }
+if($_GET['vas_bids'] == '1') {$vas_checked = "checked"; } else {$vas_checked = "";}
 
 // Code to Fetch the User Details for Added By Filter Starts Here.
 $getusrdetails = mysqli_query($mysqli_link,"SELECT user_id,firstname FROM users WHERE access_level = 102 AND STATUS=1;
@@ -1237,17 +1261,13 @@ if (isset($profile_first_name)) { $login_name=$profile_first_name; } else { $log
 				</select>
 		 </div>
 
-			 <div style="float:left"> <input type="checkbox" name="favourite_bids" id="favourite_bids" style="margin-left: 18px; width: 15px;height: 15px; margin-right: 4px; float: left;" <?php echo $checked;?>><span style="color:#ffff00">My Favorites</span> <br><input type="submit" name="datesubmit" id="datesubmit" class='select_color' style=" 
-border-radius: 5px; font-size: 12px; padding-bottom:2px; font-weight: bold; margin-left: 16px;margin-top:4px;" value="Submit">
+			 <div style="float:left"> <input type="checkbox" name="favourite_bids" id="favourite_bids" style="width: 15px;height: 15px; margin-right: 4px; float: left;" <?php echo $checked;?>><span style="color:#ffff00">My Favorites</div> 
+			 <div style="float:left; margin-left: 9px;"><input type="checkbox" name="vas_bids" id="vas_bids" value=1 style="width: 15px;height: 15px; float: left;" <?php echo $vas_checked;?>><span style="color:#ffff00">&nbsp;Vas</span> <br>
 			 
-			 
+			 <input type="submit" name="datesubmit" id="datesubmit" class='select_color' style=" 
+border-radius: 5px; font-size: 12px; padding-bottom:2px; font-weight: bold; margin-left: -63px;margin-top:4px;" value="Submit">
 			 </div> 
-
-			 
-
-			
-		 </div>  
-		 
+		 </div>  		 
 	</div>
 	</form>	
 		
@@ -1613,7 +1633,7 @@ if(($urlmode != 'Agenda') && ($total_results >= 50)){
 	<div class='bp_label' style='margin-left: 18px; margin-bottom: 5px;'>Search Results</div>
 
 	<a style="float: right;" href="export_csv.php?title=<?=trim($_GET['search']);?>&datesearch=<?=$_GET['st_datesearch'];?>&sdate=<?=$_GET['sdate'];?>&edate=<?=$_GET['edate'];?>&<?=http_build_query(['bidcategory' => $_GET['bidcategory']]);?>&<?=http_build_query(['bidtype' => $_GET['bidtype']]);?>&groupBy=<?=$_GET['groupBy'];?>&<?=http_build_query(['decision' =>
-    $_GET['decision']]);?>&bnpphase=<?=$_GET['bnpphase'];?>&addedBy=<?=$_GET['addedBy'];?>&assignedTo1=<?=$_GET['assignedTo1'];?>&<?=http_build_query(['vehicle' => $_GET['vehicle']]);?>&state=<?=$_GET['state'];?>"><b>Export to CSV</b></a>
+    $_GET['decision']]);?>&bnpphase=<?=$_GET['bnpphase'];?>&addedBy=<?=$_GET['addedBy'];?>&assignedTo1=<?=$_GET['assignedTo1'];?>&<?=http_build_query(['vehicle' => $_GET['vehicle']]);?>&state=<?=$_GET['state'];?>&vasBid=<?=$_GET['vas_bids'];?>"><b>Export to CSV</b></a>
 
 	<div class='clearfix clearfix1' style='display:inline;vertical-align:top;width:98%; margin-left:2%;'><?php echo  
 	$header_part . $table_content_opp; ?></div></div></table>
@@ -1985,6 +2005,20 @@ $(document).ready(function(){
 	});
 });
 //JQuery code to toggle fav bids ends here.
+
+//JQuery code to toggle Vas bids starts here.
+/*$(document).ready(function(){
+	$("#vas_bids").click(function(){
+		var status = $("#vas_bids").is(':checked');
+		if(status){	
+			window.location.href= "<?php echo $baseurl; ?>"+"/agenda.php?search=&_mode=Agenda&vaslist=jklms72v&vasshow=yes";
+		}else{	
+			window.location.href = "<?php echo $baseurl; ?>"+"/agenda.php?search=&_mode=Agenda&_decision=&status%5B%5D=Agenda+Item&status%5B%5D=Current+Proposal+Workload&status%5B%5D=RFP+Tracking&status%5B%5D=Award+Monitoring&status%5B%5D=Archived&status%5B%5D=Under+Review";
+		}
+	});
+});*/
+//JQuery code to toggle fav Vas ends here.
+
 function blurfunction(namea,valueb,idc) {
 	var namea = namea;
 	var valueb = valueb;
@@ -2082,6 +2116,65 @@ function favsubmitted(idc) {
 }
 /* favourite code ends here */
 
+
+
+/* Vas Bids code starts here */
+function vas_blurfavsubmitted(chkval,idc) {
+		var checkStatusValue = document.getElementById("opp_vas_bid_" + idc).checked;
+		var reason = document.getElementById("txtarea_vas_fav_reason_" + idc).value;
+ 	if(checkStatusValue){
+				$('#vas_favcommnt_'+idc).show();
+				$('#vas_favreason_'+idc).show();
+				$('#vas_mail_date_'+idc).show();
+	}
+	/*else{
+			//$('#vas_favcommnt_'+idc).show();
+			//$('#vas_favreason_'+idc).show();
+	$.ajax({
+	type: "get",
+    url: "ajax_update_vas_bid.php?oppid=" + idc + "&unflag=1", 
+	success: function(result){
+		alert('Removed from VasBids List.');
+		document.getElementById("txtarea_vas_fav_reason_" + idc).value = reason;
+		window.location.href= "<?php echo $baseurl; ?>"+"/agenda.php?search=&_mode=Agenda&vaslist=jklms72v&vasshow=yes";
+	}
+	});				
+	}  */
+}
+
+
+function vasfavsubmitted(idc,btn) {
+	 btn.value = "Please Wait...";
+	btn.disabled = true;   
+	var checkStatusValue = document.getElementById("opp_vas_bid_" + idc).checked;
+	var vas_mail_date = document.getElementById("vas_mail_date_" + idc).value;
+	var reason = document.getElementById("txtarea_vas_fav_reason_" + idc).value;
+	$.ajax({
+		type: "get",
+		url: "ajax_update_vas_bid.php?oppid=" + idc + "&reason=" + encodeURIComponent(reason) + "&checkedStatus=" + checkStatusValue + "&vas_mail_date=" + vas_mail_date, 
+		success: function(result){
+			//alert(checkStatusValue);
+			if(checkStatusValue == true){
+				alert('Added to VasBid List.');
+			}
+			if(checkStatusValue == false){
+				alert('Removed From VasBid List.');
+				window.location.href="<?php echo $baseurl; ?>"+"/agenda.php?search=&st_datesearch=&sdate=&edate=&groupBy=&bnpphase=&addedBy=&assignedTo1=&state=&vas_bids=1&datesubmit=Submit";
+				//window.location.href= "<?php echo $baseurl; ?>"+"/agenda.php?search=&_mode=Agenda&vaslist=jklms72v&vasshow=yes";
+			}
+	/*	if(result == true || result == 'true'){
+			$('#vas_fav_'+idc).html("<a style='cursor:pointer;' onclick='vas_blurfavsubmitted(false, "+idc+")'><input type='checkbox' name='' id='' value=''></a>");
+			alert('Added to VasBid.');
+
+		}
+		else if(result == false || result == 'false'){
+			$('#vas_fav_'+idc).html("<a style='cursor:pointer;' onclick='vas_blurfavsubmitted(true, "+idc+")'><input type='checkbox' name='' id='' value=''></a>");
+		} */
+	  }
+  });
+} 
+/* Vas Bids code ends here */
+
 function blursubmitted(namea,valueb,idc) {
 	var namea = namea;
 	var valueb = valueb;
@@ -2177,6 +2270,7 @@ xmlhttp1.onreadystatechange = function() {
 if (this.readyState == 4 && this.status == 200) {
 document.getElementById(x).innerHTML = this.responseText; 
 initTinyMCE();
+initTinyMCE1();
 $("#accordion").accordion();
 }
 };
@@ -2254,6 +2348,43 @@ function validateTinyMCE() {
     }
     return true;
   }
+
+// Applying TinyMCE Editor for Vas Comment Field Starts Here.
+function initTinyMCE1() {
+	setTimeout(() => {
+	tinymce.remove('.vas_comment_textarea'); // clear broken instances
+	tinymce.init({
+		selector: '.vas_comment_textarea',  // Target the textarea inside #editorDiv
+		paste_as_text: true,
+		paste_remove_styles: true,
+		//content_style: "{ margin: 0; }",
+		//selector: 'textarea',  // Target the textarea inside #editorDiv
+		height: 250,  // Set height of the editor area
+		menubar: false,  // Disable menu bar
+		plugins: ['lists link image textcolor colorpicker textpattern'],  // Include plugins you need
+		toolbar: 'undo redo | styleselect | bold italic | fontsizeselect | bullist numlist | forecolor backcolor | alignleft aligncenter alignright alignjustify fontselect',  // Define toolbar buttons
+		statusbar: false,  // Hide status bar at the bottom
+		fontsize_formats: '8pt 10pt 12pt 14pt 18pt 24pt 36pt',
+		setup: function (editor) {
+		  // Sync content with textarea on change/blur
+		  editor.on('change', function () {
+			editor.save();
+		  });
+		}
+	});  
+	}, 0); 
+}
+
+/*
+function validateTinyMCE() {
+    const content = tinymce.get('vas_comment_textarea').getContent({ format: 'text' }).trim();
+    if (content === '') {
+      alert('Please fill out the field.');
+      return false; // Prevent form submission
+    }
+    return true;
+  } */
+// Applying TinyMCE Editor for Vas Comment Field Ends Here.
 
 // -------------------- validating decision with 'NoBid Criteria' & Reason for NObid--------------------//
 	function validate(id){
@@ -2779,5 +2910,6 @@ function switchToTab1() {
 		$("#dpItemCount").html("(<?php echo $dp_count;?>)");
 	});
 </script>
+
 </body>
 </html>

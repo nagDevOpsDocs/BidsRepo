@@ -15,7 +15,7 @@ if(isset($_GET['page_no']) && $_GET['page_no']!="") {
 	$second_last = $total_no_of_pages - 1;
 
 $query_total = "SELECT count(*) FROM state_excel_test   
-WHERE opportunity_id>0 $queryurlmode $queryurlsearch $queryvehicle $querydecision $querybidtype $sttype $proposal_due_date $releaseddate $bid_added_date $last_updated_date $qa_date $release_date $start_empty $querybidcategory $addedBy1 $assigned1 $state1 $group ORDER BY contract_vehicle, status_value, creation_timestamp";
+WHERE opportunity_id>0 $queryurlmode $queryurlsearch $queryvehicle $querydecision $querybidtype $sttype $proposal_due_date $releaseddate $bid_added_date $last_updated_date $qa_date $release_date $start_empty $querybidcategory $addedBy1 $assigned1 $state1 $group $vaslist ORDER BY contract_vehicle, status_value, creation_timestamp";
 
 $total_results = 0;
 $result = mysqli_query($mysqli_link, $query_total);
@@ -27,38 +27,38 @@ while($row = mysqli_fetch_array($result, MYSQLI_NUM))
 for($bidportal_counter = 0; $bidportal_counter <= 7; $bidportal_counter++) 
 {
 if ($bidportal_counter==0) {
-$query = "SELECT opportunity_id, bidopp, response, requestor, title, due, released, pop, synopsis, proposal, pricing, recruiting, gaps, decision, contract_pop, contract_period, vehicle_one, vehicle_two, contract_vehicle, status, agency, facility, clearance_level, proposal_due, qa_due, reason, manager, qa_timezone, proposal_timezone, bid_category, contract_pop2, status_value, entered_in_by, creation_timestamp, transition_notes, award_date, rfp_date, est_pop_start_date, subagency, contractveh_table FROM state_excel_test WHERE opportunity_id>0 $favlist $mngrname $queryurlmode $queryurlsearch $queryvehicle $proposal_due_date $releaseddate $bid_added_date $last_updated_date $qa_date $release_date $querydecision $querybidtype $sttype $querybidcategory $start_empty $addedBy1 $assigned1 $state1 $group ORDER BY $order $ascdesc LIMIT $offset, $total_records_per_page";
+$query = "SELECT opportunity_id, bidopp, response, requestor, title, due, released, pop, synopsis, proposal, pricing, recruiting, gaps, decision, contract_pop, contract_period, vehicle_one, vehicle_two, contract_vehicle, status, agency, facility, clearance_level, proposal_due, qa_due, reason, manager, qa_timezone, proposal_timezone, bid_category, contract_pop2, status_value, entered_in_by, creation_timestamp, transition_notes, award_date, rfp_date, est_pop_start_date, subagency, contractveh_table FROM state_excel_test WHERE opportunity_id>0 $favlist $vaslist $mngrname $queryurlmode $queryurlsearch $queryvehicle $proposal_due_date $releaseddate $bid_added_date $last_updated_date $qa_date $release_date $querydecision $querybidtype $sttype $querybidcategory $start_empty $addedBy1 $assigned1 $state1 $group ORDER BY $order $ascdesc LIMIT $offset, $total_records_per_page";
 //echo "<br/>". $query;
 }
 
 if($bidportal_counter==1) { 
 $query = "SELECT opportunity_id, bidopp, response, requestor, title, due, released, pop, synopsis, proposal, pricing, recruiting, gaps, decision, contract_pop, contract_period, vehicle_one, vehicle_two, contract_vehicle, status, agency, facility, clearance_level, proposal_due, qa_due, reason, manager, qa_timezone, proposal_timezone, contract_vehicle_two, contract_pop2, status_value, entered_in_by, creation_timestamp, transition_notes, award_date, rfp_date, est_pop_start_date, subagency, contractveh_table FROM state_excel_test   
-WHERE opportunity_id>0 $favlist $vehtype $assigned $added $mngrname $queryurlmode $ur_only $queryurlsearch  $releaseddate $queryvehicle $querydecision $querybidtype $start_empty $addedBy1 $assigned1 $state1 AND (status_value=1) ORDER BY released ASC LIMIT 300";
+WHERE opportunity_id>0 $favlist $vaslist $vehtype $assigned $added $mngrname $queryurlmode $ur_only $queryurlsearch  $releaseddate $queryvehicle $querydecision $querybidtype $start_empty $addedBy1 $assigned1 $state1 AND (status_value=1) ORDER BY released ASC LIMIT 300";
 }
 
 if($bidportal_counter==2) { 
 $query = "SELECT opportunity_id, bidopp, response, requestor, title, due, released, pop, synopsis, proposal, pricing, recruiting, gaps, decision, contract_pop, contract_period, vehicle_one, vehicle_two, contract_vehicle, status, agency, facility, clearance_level, proposal_due, qa_due, reason, manager, qa_timezone, proposal_timezone, contract_vehicle_two, contract_pop2, status_value, entered_in_by, creation_timestamp, transition_notes, award_date, rfp_date, est_pop_start_date, subagency, contractveh_table FROM state_excel_test   
-WHERE opportunity_id>0 $favlist $mngrname $queryurlmode $ur_only $queryurlsearch $releaseddate $queryvehicle $querydecision $querybidtype $start_empty $addedBy1 $assigned1 $state1 AND (status_value=2) ORDER BY creation_timestamp ASC, contract_vehicle LIMIT 300";
+WHERE opportunity_id>0 $favlist $vaslist $mngrname $queryurlmode $ur_only $queryurlsearch $releaseddate $queryvehicle $querydecision $querybidtype $start_empty $addedBy1 $assigned1 $state1 AND (status_value=2) ORDER BY creation_timestamp ASC, contract_vehicle LIMIT 300";
 }
 
 if($bidportal_counter==3) {  
 $query = "SELECT opportunity_id, bidopp, response, requestor, title, due, released, pop, synopsis, proposal, pricing, recruiting, gaps, decision, contract_pop, contract_period, vehicle_one, vehicle_two, contract_vehicle, status, agency, facility, clearance_level, proposal_due, qa_due, reason, manager, qa_timezone, proposal_timezone, contract_vehicle_two, contract_pop2, status_value, entered_in_by, creation_timestamp, transition_notes, award_date, rfp_date, est_pop_start_date, subagency, contractveh_table FROM state_excel_test   
-WHERE opportunity_id>0 $favlist $cpwl_vehtype $mngrname $queryurlmode $ur_only $queryurlsearch $releaseddate $queryvehicle $querydecision $querybidtype $start_empty $addedBy1 $assigned1 $state1 AND status_value=3 ORDER BY proposal_due ASC , contract_vehicle LIMIT 300";
+WHERE opportunity_id>0 $favlist $vaslist $cpwl_vehtype $mngrname $queryurlmode $ur_only $queryurlsearch $releaseddate $queryvehicle $querydecision $querybidtype $start_empty $addedBy1 $assigned1 $state1 AND status_value=3 ORDER BY proposal_due ASC , contract_vehicle LIMIT 300";
 //echo $query;
 }
 if($bidportal_counter==4) { 
 $query = "SELECT opportunity_id, bidopp, response, requestor, title, due, released, pop, synopsis, proposal, pricing, recruiting, gaps, decision, contract_pop, contract_period, vehicle_one, vehicle_two, contract_vehicle, status, agency, facility, clearance_level, proposal_due, qa_due, reason, manager, qa_timezone, proposal_timezone, contract_vehicle_two, contract_pop2, status_value, entered_in_by, creation_timestamp, transition_notes, award_date, rfp_date, est_pop_start_date, subagency, contractveh_table FROM state_excel_test   
-WHERE opportunity_id>0 $favlist $mngrname $queryurlmode $ur_only $queryurlsearch $releaseddate $queryvehicle $querydecision $querybidtype $start_empty $addedBy1 $assigned1 $state1 AND status_value=4 ORDER BY (rfp_date IS NULL), 
+WHERE opportunity_id>0 $favlist $vaslist $mngrname $queryurlmode $ur_only $queryurlsearch $releaseddate $queryvehicle $querydecision $querybidtype $start_empty $addedBy1 $assigned1 $state1 AND status_value=4 ORDER BY (rfp_date IS NULL), 
 rfp_date ASC, contract_vehicle LIMIT 300";
 }
 if($bidportal_counter==5) { 
 $query = "SELECT opportunity_id, bidopp, response, requestor, title, due, released, pop, synopsis, proposal, pricing, recruiting, gaps, decision, contract_pop, contract_period, vehicle_one, vehicle_two, contract_vehicle, status, agency, facility, clearance_level, proposal_due, qa_due, reason, manager, qa_timezone, proposal_timezone, contract_vehicle_two, contract_pop2, status_value, entered_in_by, creation_timestamp, transition_notes, award_date, rfp_date, est_pop_start_date, subagency, contractveh_table FROM state_excel_test   
-WHERE opportunity_id>0 $favlist $mngrname $queryurlmode $ur_only $queryurlsearch $releaseddate $queryvehicle $querydecision $querybidtype $start_empty $addedBy1 $assigned1 $state1 AND status_value=5 ORDER BY (award_date IS NULL), 
+WHERE opportunity_id>0 $favlist $vaslist $mngrname $queryurlmode $ur_only $queryurlsearch $releaseddate $queryvehicle $querydecision $querybidtype $start_empty $addedBy1 $assigned1 $state1 AND status_value=5 ORDER BY (award_date IS NULL), 
 award_date ASC, contract_vehicle LIMIT 300";
 }
 if($bidportal_counter==7) { 
 $query = "SELECT opportunity_id, bidopp, response, requestor, title, due, released, pop, synopsis, proposal, pricing, recruiting, gaps, decision, contract_pop, contract_period, vehicle_one, vehicle_two, contract_vehicle, status, agency, facility, clearance_level, proposal_due, qa_due, reason, manager, qa_timezone, proposal_timezone, contract_vehicle_two, contract_pop2, status_value, entered_in_by, creation_timestamp, transition_notes, award_date, rfp_date, est_pop_start_date, subagency, contractveh_table FROM state_excel_test   
-WHERE opportunity_id>0 $favlist $mngrname $queryurlmode $ur_only $queryurlsearch $releaseddate $queryvehicle $querydecision $querybidtype $start_empty $addedBy1 $assigned1 $state1 AND status_value=7 ORDER BY proposal_due ASC, contract_vehicle LIMIT 300";
+WHERE opportunity_id>0 $favlist $vaslist $mngrname $queryurlmode $ur_only $queryurlsearch $releaseddate $queryvehicle $querydecision $querybidtype $start_empty $addedBy1 $assigned1 $state1 AND status_value=7 ORDER BY proposal_due ASC, contract_vehicle LIMIT 300";
 }
 
 //echo $query;
@@ -184,7 +184,7 @@ while($row = mysqli_fetch_array($result, MYSQLI_NUM))
 	if(empty($row[23])) { $proposal_due_searchcol="&nbsp;"; }
 
 	$qa_due = $row[24];
-	$reason = $row[25];
+	$reason = htmlspecialchars($row[25], ENT_QUOTES);
 	$manager = "<option hidden selected value='" . $row[26] . "'>" . $row[26] . "</option>";
 	$opp_manager = $row[26];
 	if (strlen($opp_manager)==0) { $opp_manager="&nbsp;"; }

@@ -30,7 +30,7 @@ if(mysqli_num_rows($users) > 0) {
 		$mail->SMTPAuth = true;                               
 		$mail->Username = 'noreply@ardentinc.com';                 
 		//$mail->Password = 'Otp#@!2026';                           
-		$mail->Password = 'H@llo2023%$#@!';                           
+		$mail->Password = 'L#548567628487uy';                           
 		$mail->SMTPSecure = 'tls';                             
 		$mail->Port = 587; 
 		$mail->setFrom('noreply@ardentinc.com', 'Ardent Technologies.');

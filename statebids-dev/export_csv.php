@@ -2,8 +2,8 @@
 session_start();
 include("./includes/connect_portal123.php");
 //error_reporting(E_ALL); ini_set('display_errors', '1'); 
-echo "<pre>";
-print_r($_GET);
+//echo "<pre>";
+//print_r($_GET);
 $urlsearch = $_GET['title'];
 
 if($_GET['sdate']!='') {
@@ -307,9 +307,18 @@ if($_GET['bidtype']) {
 		} 
 	else { $querybidtype = ""; }
 
-echo "SELECT released, proposal_due, subagency, contractveh_table, vehicle_one, agency, title, vehicle_two, decision FROM state_excel_test WHERE opportunity_id>0  $mngrname $queryurlmode $queryurlsearch $queryvehicle $proposal_due_date $releaseddate $bid_added_date $last_updated_date $qa_date $release_date $querydecision $querybidtype $sttype $querybidcategory $start_empty $addedBy1 $assigned1 $state1 $group ORDER BY proposal_due DESC"; exit;
 
-$query = mysqli_query($mysqli_link,"SELECT released, proposal_due, subagency, contractveh_table, vehicle_one, agency, title, vehicle_two, decision FROM state_excel_test WHERE opportunity_id>0  $mngrname $queryurlmode $queryurlsearch $queryvehicle $proposal_due_date $releaseddate $bid_added_date $last_updated_date $qa_date $release_date $querydecision $querybidtype $sttype $querybidcategory $start_empty $addedBy1 $assigned1 $state1 $group ORDER BY proposal_due DESC");
+	if($_GET['vasBid'] == 1) {
+		$_GET['_mode'] = 'Opportunities';
+		$vaslist .= " AND is_vas_bid = '1'";
+	}
+	if($_GET['vasBid'] == 0) {
+		$vaslist .= "";
+	}
+
+//echo "SELECT released, proposal_due, subagency, contractveh_table, vehicle_one, agency, title, vehicle_two, decision FROM state_excel_test WHERE opportunity_id>0  $mngrname $queryurlmode $queryurlsearch $queryvehicle $proposal_due_date $releaseddate $bid_added_date $last_updated_date $qa_date $release_date $querydecision $querybidtype $sttype $querybidcategory $start_empty $addedBy1 $assigned1 $state1 $group $vaslist ORDER BY proposal_due DESC"; exit;
+
+$query = mysqli_query($mysqli_link,"SELECT released, proposal_due, subagency, contractveh_table, vehicle_one, agency, title, vehicle_two, decision FROM state_excel_test WHERE opportunity_id>0  $mngrname $queryurlmode $queryurlsearch $queryvehicle $proposal_due_date $releaseddate $bid_added_date $last_updated_date $qa_date $release_date $querydecision $querybidtype $sttype $querybidcategory $start_empty $addedBy1 $assigned1 $state1 $group $vaslist ORDER BY proposal_due DESC");
 
 
 $filename = 'excel_test_' . date("d-m-Y") . '.csv';

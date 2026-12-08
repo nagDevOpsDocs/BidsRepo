@@ -43,7 +43,7 @@ if(isset($_POST["submit"])){
 						//$mail->Host = 'smtp-mail.outlook.com';  
 						$mail->SMTPAuth = true;                               
 						$mail->Username = 'noreply@ardentinc.com';                 
-						$mail->Password = 'H@llo2023%$#@!';                           
+						$mail->Password = 'L#548567628487uy';                           
 						$mail->SMTPSecure = 'tls';                             
 						$mail->Port = 587; 
 						$mail->setFrom('noreply@ardentinc.com', 'Ardent Technologies.');
@@ -193,13 +193,7 @@ html, body {
 
 <script>
 	$(document).ready(function(){
-	/*	$("#st_login").click(function(){
-			$("#st_login").val("Please Wait .....");
-			$('#st_login').css('pointer-events', 'none');
-		});  */
-
 		 $("form[name='loginpost']").on("submit", function (e) {
-
             // Validate the captcha answer before showing Please Wait
             var number1 = parseInt($("input[name='no1']").val(), 10);
             var number2 = parseInt($("input[name='no2']").val(), 10);
@@ -210,14 +204,12 @@ html, body {
                 alert("Invalid captcha, please try again.");
                 return false;
             }
-
             // All validations passed
             $("#st_login")
                 .val("Please Wait...")
                 .prop("disabled", true)
                 .css("opacity", "0.7");
         });
-
 // Toggle password visibility
 		$('.toggle-password').click(function () {
 				var input = $(this).siblings('input');

@@ -957,7 +957,7 @@ $incumbent_container .= "
 	}
  // Added for Business Entity Field Ends Here.  	
 	if ($is_submitted=='true') { $is_submitteda = "checked"; } else { $is_submitteda = ""; }
-	if ($is_archived =='true') { $is_archiveda  = "checked";  } else { $is_archiveda = ""; }
+	if ($is_archived =='true' or $is_archived == 1) { $is_archiveda  = "checked";  } else { $is_archiveda = ""; }
 	
 	//is favourate code
 	$is_favourate = mysqli_fetch_array(mysqli_query($mysqli_link,"SELECT myfav_bids FROM users WHERE user_id = '$_SESSION[user_id]' AND myfav_bids LIKE '%$opp_opportunity_id%'"));

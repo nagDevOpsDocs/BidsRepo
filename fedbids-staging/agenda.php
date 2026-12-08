@@ -1,5 +1,6 @@
 <?php
 session_start();
+//include_once('check_session.php');  // added for session inactivity checking. 
 include("./includes/connect_portal123.php");
 //ini_set('display_errors', '1'); error_reporting(E_ALL);
 //if(($_SESSION['access_level']!='101') and ($_SESSION['access_level']!='103')) { header("Location: $login"); }
@@ -2808,5 +2809,12 @@ function switchToTab2() {
     }
 }
 </script>
+
+<script>
+	$("form[name='managers_form']").on("submit", function (e) {
+		$("#manager_submit").val("Please Wait...").prop("disabled", true).css("opacity", "0.7");
+    });
+</script>
+
 </body>
 </html>

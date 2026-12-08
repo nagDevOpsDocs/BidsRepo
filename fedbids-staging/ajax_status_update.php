@@ -50,7 +50,7 @@ $decision		= $_POST['decision'];
 $manager		= $manager;          //$_POST['manager'];
 $support_managers = $support_managers;
 $is_awarded		= $_POST['is_awarded'];
-$reason_bid		=  addslashes($_POST['reason_bid']);
+$reason_bid		= addslashes($_POST['reason_bid']);
 $submission_notes= addslashes($_POST['submission_notes']);
 $gaps_bidteam	= addslashes($_POST['gaps_bidteam']);
 $opp_status		= $_POST['opp_status'];
@@ -101,7 +101,10 @@ $query_decision_value  = mysqli_query($mysqli_link,"SELECT decision_level_id FRO
 $row = mysqli_fetch_array($query_decision_value, MYSQLI_NUM);
 $new_decision_value = $row[0];
 
-$queryexcel = "UPDATE excel_test SET decision='$decision', decision_value='$new_decision_value', gaps='$gaps_bidteam', manager='$manager', support_managers='$support_managers', submission_notes='$submission_notes', is_submitted='$is_submitted', business_entity='$business_entity', is_awarded='$is_awarded', is_archived='$is_archived', reason='$reason_bid' WHERE opportunity_id=$ajax_opp_id";
+echo "UPDATE excel_test SET 
+decision='$decision', decision_value='$new_decision_value', gaps='$gaps_bidteam', manager='$manager', support_managers='$support_managers', submission_notes='$submission_notes', is_submitted='$is_submitted', business_entity='$business_entity', is_awarded='$is_awarded', is_archived='$is_archived', reason='$reason_bid' WHERE opportunity_id=$ajax_opp_id";
+$queryexcel = "UPDATE excel_test SET 
+decision='$decision', decision_value='$new_decision_value', gaps='$gaps_bidteam', manager='$manager', support_managers='$support_managers', submission_notes='$submission_notes', is_submitted='$is_submitted', business_entity='$business_entity', is_awarded='$is_awarded', is_archived='$is_archived', reason='$reason_bid' WHERE opportunity_id=$ajax_opp_id";
 
 $result2 = mysqli_query($mysqli_link, $queryexcel);
 //STOP
