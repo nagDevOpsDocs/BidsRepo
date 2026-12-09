@@ -177,7 +177,7 @@ while($row = mysqli_fetch_array($result, MYSQLI_NUM))
 	$company_clearance = $row[22];
 	
 	//$proposal_due = date("m/d/Y H:i:s", strtotime($row[23]));
-	$proposal_due = date("m/d/Y H:i:s", strtotime($row[23]));
+	$proposal_due = date("m/d/Y H:i", strtotime($row[23]));
 	if(empty($row[23])) { $proposal_due=""; }
 
 	$proposal_due_searchcol = date("m/d/Y", strtotime($row[23]));

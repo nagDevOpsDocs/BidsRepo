@@ -60,8 +60,8 @@ $getusrdet = mysqli_fetch_array(mysqli_query($mysqli_link22,"SELECT firstname,la
 $name = $getusrdet[0].' '.$getusrdet[1];
 //search area filteration
 $ascdesc = "";
-$order = isset($_GET['sort'])?$_GET['sort']:'released';
-//$order = isset($_GET['sort'])?$_GET['sort']:'proposal_due';
+//$order = isset($_GET['sort'])?$_GET['sort']:'released';
+$order = isset($_GET['sort'])?$_GET['sort']:'proposal_due';
 
 $ascdesc = isset($_GET['ascdesc'])?$_GET['ascdesc']:'ASC';
 switch(strtoupper($ascdesc))
