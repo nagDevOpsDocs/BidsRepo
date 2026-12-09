@@ -1,0 +1,2 @@
+# Prevents .sql files from pushing to remote git repository.
+*.sql
