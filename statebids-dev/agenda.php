@@ -458,10 +458,12 @@ if($_GET['st_datesearch'] != ''){
 	}
 
 	if($_GET['st_datesearch'] == 'DD'){
-	
-		if($edate == date('Y-m-d')) {
-			$edate = '2030-12-31';
+		if($_GET['edate'] == ''){
+			$edate = '2035-12-31';
 		}
+		//if($edate == date('Y-m-d')) {
+		//	$edate = '2030-12-31';
+		//}
 
 		$date_search_string = "&nbsp;&nbsp;<strong>Due Date : </strong>".date('m/d/Y',strtotime($sdate))." <strong> To </strong> ".date('m/d/Y',strtotime($edate));
 	}
@@ -2909,6 +2911,20 @@ function switchToTab1() {
 		$("#urItemCount").html("(<?php echo $ur_count;?>)");
 		$("#dpItemCount").html("(<?php echo $dp_count;?>)");
 	});
+</script>
+
+<script>
+$(document).ready(function() {
+	$("#sdate,#edate").on('change',function(){
+		var sdate = $("#sdate").val();
+		var edate = $("#edate").val();
+		if((sdate != '') && (edate != '')){
+			if(edate < sdate){
+				alert("End date should be greater than Start date.");
+			}
+		}
+	});
+});
 </script>
 
 </body>

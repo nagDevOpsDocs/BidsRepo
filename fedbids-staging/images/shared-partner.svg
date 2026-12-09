@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" width="40" height="40">
+  <!-- Shared with partners by the logged-in user -->
+  <circle cx="18" cy="11.5" r="7.5" fill="#a7aebe"/>
+  <path d="M3 37v-3.5C3 26 9.7 21.5 18 21.5S33 26 33 33.5V37z" fill="#a7aebe"/>
+  <polyline points="21.5,28 27.5,34 38,21.5" fill="none" stroke="#ffffff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="21.5,28 27.5,34 38,21.5" fill="none" stroke="#1e8e3e" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
